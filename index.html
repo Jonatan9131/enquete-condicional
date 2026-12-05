@@ -3,930 +3,939 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enquete Rápida — Condicional Pro</title>
-
-  <!-- Fontes modernas -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FAF7F5',
-            cardborder: '#EFE6E1',
-            terracotta: '#B56557',
-            terracottahover: '#9E5245',
-            terracottasoft: '#FDF5F3',
-            charcoal: '#2B2625',
-            muted: '#6E6562',
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          boxShadow: {
-            soft: '0 8px 28px rgba(43, 38, 37, 0.05)',
-            card: '0 2px 10px rgba(43, 38, 37, 0.03)',
-          }
-        }
-      }
-    };
-  </script>
-
+  <title>Pesquisa Rápida — Condicional Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #FAF7F5;
+      --card: #FFFFFF;
+      --primary: #A86454;
+      --primary-dark: #8C4E40;
+      --primary-soft: #F6EBE8;
+      --text: #26201E;
+      --muted: #6E625E;
+      --border: #E8DFDB;
+      --success: #25855A;
+      --success-bg: #E6F6EE;
+      --warn: #B7791F;
+      --warn-bg: #FEF5E7;
+      --danger: #C53030;
+      --danger-bg: #FDE8E8;
+      --wa: #25D366;
+      --wa-dark: #1EBE57;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background-color: #FAF7F5;
-      color: #2B2625;
-      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 40px;
+      line-height: 1.45;
     }
 
-    /* Cartões selecionáveis */
-    .option-card {
+    .container {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      background: #EAE2DE;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 18px 0 6px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(38, 32, 30, 0.04);
+    }
+
+    .q-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .q-hint {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
       transition: all 0.18s ease;
-    }
-    .option-card:active {
-      transform: scale(0.99);
-    }
-    .option-input:checked + .option-card {
-      border-color: #B56557;
-      background-color: #FDF5F3;
-      box-shadow: 0 4px 14px rgba(181, 101, 87, 0.12);
-    }
-    .option-input:checked + .option-card .indicator-dot {
-      border-color: #B56557;
-      background-color: #B56557;
-    }
-    .option-input:checked + .option-card .indicator-dot svg {
-      opacity: 1;
-      transform: scale(1);
+      font-size: 14px;
+      background: #FFF;
+      user-select: none;
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-up {
-      animation: fadeUp 0.28s ease-out forwards;
+    .option:last-child { margin-bottom: 0; }
+
+    .option:hover { border-color: var(--primary); background: #FDFBF9; }
+
+    .option.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 500;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .option input {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      cursor: pointer;
     }
-    .animate-spin-fast {
-      animation: spin 0.75s linear infinite;
+
+    textarea, input[type="text"], input[type="tel"], input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #FFF;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus, input:focus {
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .field-group { margin-bottom: 12px; }
+    .field-group:last-child { margin-bottom: 0; }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #FFF;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-sm {
+      width: auto;
+      padding: 8px 13px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-outline {
+      background: #FFF;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--bg); }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #FFF;
+    }
+    .btn-wa:hover { background: var(--wa-dark); }
+
+    .error-msg {
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 32px 20px;
+    }
+
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .admin-trigger {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      opacity: 0.7;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .admin-trigger:hover { opacity: 1; background: rgba(0,0,0,0.04); }
+
+    /* Modal PIN & Painel Admin */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 16, 15, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: #FFF;
+      border-radius: 18px;
+      padding: 24px 20px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    .admin-panel {
+      display: none;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .admin-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-card {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .stat-num { font-size: 22px; font-weight: 700; }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .bar-row { margin-bottom: 10px; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 8px;
+      background: #EFE8E5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFF;
+    }
+
+    .lead-card {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .lead-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .lead-name { font-size: 16px; font-weight: 700; }
+    .lead-date { font-size: 12px; color: var(--muted); }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-hot { background: var(--success-bg); color: var(--success); }
+    .pill-warm { background: var(--warn-bg); color: var(--warn); }
+    .pill-cold { background: var(--danger-bg); color: var(--danger); }
+
+    .lead-meta {
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .lead-meta strong { color: var(--muted); font-weight: 600; }
+
+    .lead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .loading-text {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 14px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased">
+<body>
 
-  <!-- ==================== BARRA DE PROGRESSO NO TOPO ==================== -->
-  <div id="progressBarWrapper" class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-cardborder">
-    <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
-        <span class="font-display font-bold text-xs tracking-tight text-charcoal">Condicional Pro</span>
-      </div>
-      <div class="flex-1 max-w-[180px] h-2 bg-[#EDE4DF] rounded-full overflow-hidden">
-        <div id="progressFill" class="h-full bg-terracotta rounded-full transition-all duration-300" style="width: 0%"></div>
-      </div>
-      <span id="progressText" class="text-[11px] font-semibold text-muted w-8 text-right">0%</span>
+  <!-- TELA DA ENQUETE -->
+  <div class="container" id="surveyView">
+    <div class="brand-header">
+      <span class="badge-top">Pesquisa Rápida • 30 segundos</span>
+      <h1>Condicional sem dor de cabeça</h1>
+      <p class="subtitle">Ajude a moldar um app simples de celular feito para lojas de roupas e ganhe acesso grátis para testar primeiro.</p>
     </div>
-  </div>
 
-  <!-- ==================== CONTEÚDO PRINCIPAL DA ENQUETE ==================== -->
-  <main id="surveyContainer" class="flex-1 w-full max-w-xl mx-auto px-4 pt-6 pb-12">
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">0% respondido</div>
 
-    <!-- Cabeçalho -->
-    <header class="text-center mb-7 animate-fade-up">
-      <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-terracottasoft border border-[#ECD5CF] text-terracotta text-xs font-semibold mb-3.5">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-        <span>Pesquisa Rápida • 30 segundos</span>
+    <form id="surveyForm" novalidate>
+      <!-- Pergunta 1 -->
+      <div class="card">
+        <div class="q-title">1. Vocês trabalham com condicional / malinha hoje?</div>
+        <label class="option">
+          <input type="radio" name="fazCondicional" value="Sim, toda semana" required>
+          <span>Sim, toda semana</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="fazCondicional" value="Sim, às vezes">
+          <span>Sim, às vezes</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="fazCondicional" value="Não trabalhamos">
+          <span>Não trabalhamos</span>
+        </label>
       </div>
-      <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-charcoal leading-tight tracking-tight">
-        Ajude a criar o app ideal para seu Condicional
-      </h1>
-      <p class="text-sm text-muted mt-2.5 max-w-md mx-auto leading-relaxed">
-        Sua opinião vai moldar uma ferramenta simples de celular feita para lojas de roupas. Quem responder ganha <strong class="text-charcoal font-semibold">7 dias de acesso grátis antecipado</strong>.
-      </p>
-    </header>
 
-    <!-- Formulário da Enquete -->
-    <form id="surveyForm" class="space-y-5 animate-fade-up" novalidate>
-
-      <!-- PERGUNTA 1 -->
-      <section class="bg-white rounded-3xl p-5 sm:p-6 border border-cardborder shadow-soft">
-        <div class="flex items-start gap-3 mb-4">
-          <span class="w-7 h-7 rounded-xl bg-terracottasoft text-terracotta font-display font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
-          <div>
-            <h2 class="font-display font-bold text-base text-charcoal leading-snug">
-              Vocês trabalham com condicional / malinha hoje? <span class="text-terracotta">*</span>
-            </h2>
-            <p class="text-xs text-muted mt-0.5">Selecione uma opção</p>
-          </div>
+      <!-- Pergunta 2 -->
+      <div class="card">
+        <div class="q-title">
+          2. Qual a maior dor de cabeça no condicional hoje?
+          <span class="q-hint">Pode marcar mais de uma opção</span>
         </div>
-
-        <div class="space-y-2.5">
-          <label class="block cursor-pointer">
-            <input type="radio" name="q1_freq" value="Sim, toda semana" class="option-input sr-only" onchange="updateProgress()" />
-            <div class="option-card flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-cardborder bg-white hover:border-[#DEC9C2]">
-              <span class="text-sm font-medium text-charcoal">Sim, toda semana</span>
-              <span class="indicator-dot w-5 h-5 rounded-full border-2 border-[#D4C5BE] flex items-center justify-center transition-all flex-shrink-0">
-                <i data-lucide="check" class="w-3 h-3 text-white opacity-0 scale-75 transition-all"></i>
-              </span>
-            </div>
-          </label>
-
-          <label class="block cursor-pointer">
-            <input type="radio" name="q1_freq" value="Sim, às vezes" class="option-input sr-only" onchange="updateProgress()" />
-            <div class="option-card flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-cardborder bg-white hover:border-[#DEC9C2]">
-              <span class="text-sm font-medium text-charcoal">Sim, às vezes</span>
-              <span class="indicator-dot w-5 h-5 rounded-full border-2 border-[#D4C5BE] flex items-center justify-center transition-all flex-shrink-0">
-                <i data-lucide="check" class="w-3 h-3 text-white opacity-0 scale-75 transition-all"></i>
-              </span>
-            </div>
-          </label>
-
-          <label class="block cursor-pointer">
-            <input type="radio" name="q1_freq" value="Não trabalhamos" class="option-input sr-only" onchange="updateProgress()" />
-            <div class="option-card flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-cardborder bg-white hover:border-[#DEC9C2]">
-              <span class="text-sm font-medium text-charcoal">Não trabalhamos</span>
-              <span class="indicator-dot w-5 h-5 rounded-full border-2 border-[#D4C5BE] flex items-center justify-center transition-all flex-shrink-0">
-                <i data-lucide="check" class="w-3 h-3 text-white opacity-0 scale-75 transition-all"></i>
-              </span>
-            </div>
-          </label>
-        </div>
-      </section>
-
-      <!-- PERGUNTA 2 -->
-      <section class="bg-white rounded-3xl p-5 sm:p-6 border border-cardborder shadow-soft">
-        <div class="flex items-start gap-3 mb-4">
-          <span class="w-7 h-7 rounded-xl bg-terracottasoft text-terracotta font-display font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
-          <div>
-            <h2 class="font-display font-bold text-base text-charcoal leading-snug">
-              Qual a maior dor de cabeça no condicional hoje?
-            </h2>
-            <p class="text-xs text-muted mt-0.5">Pode marcar mais de uma</p>
-          </div>
-        </div>
-
-        <div class="space-y-2.5">
-          <label class="block cursor-pointer">
-            <input type="checkbox" name="q2_pains" value="Clientes atrasam ou esquecem de devolver" class="option-input sr-only" onchange="updateProgress()" />
-            <div class="option-card flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-cardborder bg-white hover:border-[#DEC9C2]">
-              <span class="text-sm font-medium text-charcoal leading-snug">Clientes atrasam ou esquecem de devolver</span>
-              <span class="indicator-dot w-5 h-5 rounded-md border-2 border-[#D4C5BE] flex items-center justify-center transition-all flex-shrink-0">
-                <i data-lucide="check" class="w-3 h-3 text-white opacity-0 scale-75 transition-all"></i>
-              </span>
-            </div>
-          </label>
-
-          <label class="block cursor-pointer">
-            <input type="checkbox" name="q2_pains" value="Confusão para saber quais peças saíram e o valor de cada uma" class="option-input sr-only" onchange="updateProgress()" />
-            <div class="option-card flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-cardborder bg-white hover:border-[#DEC9C2]">
-              <span class="text-sm font-medium text-charcoal leading-snug">Confusão para saber quais peças saíram e o valor de cada uma</span>
-              <span class="indicator-dot w-5 h-5 rounded-md border-2 border-[#D4C5BE] flex items-center justify-center transition-all flex-shrink-0">
-                <i data-lucide="check" class="w-3 h-3 text-white opacity-0 scale-75 transition-all"></i>
-              </span>
-            </div>
-          </label>
-
-          <label class="block cursor-pointer">
-            <input type="checkbox" name="q2_pains" value="Vendedoras perdem o controle ou esquecem de cobrar" class="option-input sr-only" onchange="updateProgress()" />
-            <div class="option-card flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-cardborder bg-white hover:border-[#DEC9C2]">
-              <span class="text-sm font-medium text-charcoal leading-snug">Vendedoras perdem o controle ou esquecem de cobrar</span>
-              <span class="indicator-dot w-5 h-5 rounded-md border-2 border-[#D4C5BE] flex items-center justify-center transition-all flex-shrink-0">
-                <i data-lucide="check" class="w-3 h-3 text-white opacity-0 scale-75 transition-all"></i>
-              </span>
-            </div>
-          </label>
-
-          <label class="block cursor-pointer">
-            <input type="checkbox" name="q2_pains" value="Vergonha/trabalho de ficar cobrando no WhatsApp" class="option-input sr-only" onchange="updateProgress()" />
-            <div class="option-card flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-cardborder bg-white hover:border-[#DEC9C2]">
-              <span class="text-sm font-medium text-charcoal leading-snug">Vergonha/trabalho de ficar cobrando no WhatsApp</span>
-              <span class="indicator-dot w-5 h-5 rounded-md border-2 border-[#D4C5BE] flex items-center justify-center transition-all flex-shrink-0">
-                <i data-lucide="check" class="w-3 h-3 text-white opacity-0 scale-75 transition-all"></i>
-              </span>
-            </div>
-          </label>
-
-          <label class="block cursor-pointer">
-            <input type="checkbox" name="q2_pains" value="Fechamento de caixa e conferência de Pix" class="option-input sr-only" onchange="updateProgress()" />
-            <div class="option-card flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-cardborder bg-white hover:border-[#DEC9C2]">
-              <span class="text-sm font-medium text-charcoal leading-snug">Fechamento de caixa e conferência de Pix</span>
-              <span class="indicator-dot w-5 h-5 rounded-md border-2 border-[#D4C5BE] flex items-center justify-center transition-all flex-shrink-0">
-                <i data-lucide="check" class="w-3 h-3 text-white opacity-0 scale-75 transition-all"></i>
-              </span>
-            </div>
-          </label>
-        </div>
-      </section>
-
-      <!-- PERGUNTA 3 -->
-      <section class="bg-white rounded-3xl p-5 sm:p-6 border border-cardborder shadow-soft">
-        <div class="flex items-start gap-3 mb-3.5">
-          <span class="w-7 h-7 rounded-xl bg-terracottasoft text-terracotta font-display font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
-          <div>
-            <h2 class="font-display font-bold text-base text-charcoal leading-snug">
-              O que você mais sente falta hoje em um app simples de celular para sua loja?
-            </h2>
-            <p class="text-xs text-muted mt-0.5">Opcional — conte com suas palavras</p>
-          </div>
-        </div>
-
-        <textarea
-          id="q3_suggestion"
-          rows="3"
-          oninput="updateProgress()"
-          placeholder="Ex: controle de devoluções, aviso automático, crediário..."
-          class="w-full p-3.5 rounded-2xl border border-cardborder bg-[#FCFAF9] text-sm text-charcoal placeholder:text-[#A39A96] focus:outline-none focus:border-terracotta focus:bg-white transition resize-none"
-        ></textarea>
-      </section>
-
-      <!-- PERGUNTA 4 -->
-      <section class="bg-white rounded-3xl p-5 sm:p-6 border border-cardborder shadow-soft">
-        <div class="flex items-start gap-3 mb-4">
-          <span class="w-7 h-7 rounded-xl bg-terracottasoft text-terracotta font-display font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">4</span>
-          <div>
-            <h2 class="font-display font-bold text-base text-charcoal leading-snug">
-              Se a gente liberasse 7 dias grátis de um app com a logo da sua loja para resolver isso, você teria interesse em testar? <span class="text-terracotta">*</span>
-            </h2>
-            <p class="text-xs text-muted mt-0.5">Sem compromisso e sem cadastrar cartão</p>
-          </div>
-        </div>
-
-        <div class="space-y-2.5">
-          <label class="block cursor-pointer">
-            <input type="radio" name="q4_interest" value="Sim, quero testar grátis!" class="option-input sr-only" onchange="updateProgress()" />
-            <div class="option-card flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-[#E7C9C0] bg-[#FEF9F7] hover:border-terracotta">
-              <div class="flex items-center gap-2">
-                <span class="text-sm font-semibold text-charcoal">Sim, quero testar grátis!</span>
-                <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-terracotta/15 text-terracotta">7 dias grátis</span>
-              </div>
-              <span class="indicator-dot w-5 h-5 rounded-full border-2 border-[#D4B0A6] flex items-center justify-center transition-all flex-shrink-0">
-                <i data-lucide="check" class="w-3 h-3 text-white opacity-0 scale-75 transition-all"></i>
-              </span>
-            </div>
-          </label>
-
-          <label class="block cursor-pointer">
-            <input type="radio" name="q4_interest" value="Talvez mais pra frente" class="option-input sr-only" onchange="updateProgress()" />
-            <div class="option-card flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-cardborder bg-white hover:border-[#DEC9C2]">
-              <span class="text-sm font-medium text-charcoal">Talvez mais pra frente</span>
-              <span class="indicator-dot w-5 h-5 rounded-full border-2 border-[#D4C5BE] flex items-center justify-center transition-all flex-shrink-0">
-                <i data-lucide="check" class="w-3 h-3 text-white opacity-0 scale-75 transition-all"></i>
-              </span>
-            </div>
-          </label>
-
-          <label class="block cursor-pointer">
-            <input type="radio" name="q4_interest" value="Não tenho interesse" class="option-input sr-only" onchange="updateProgress()" />
-            <div class="option-card flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-cardborder bg-white hover:border-[#DEC9C2]">
-              <span class="text-sm font-medium text-charcoal">Não tenho interesse</span>
-              <span class="indicator-dot w-5 h-5 rounded-full border-2 border-[#D4C5BE] flex items-center justify-center transition-all flex-shrink-0">
-                <i data-lucide="check" class="w-3 h-3 text-white opacity-0 scale-75 transition-all"></i>
-              </span>
-            </div>
-          </label>
-        </div>
-      </section>
-
-      <!-- PERGUNTA 5 -->
-      <section class="bg-white rounded-3xl p-5 sm:p-6 border border-cardborder shadow-soft">
-        <div class="flex items-start gap-3 mb-4">
-          <span class="w-7 h-7 rounded-xl bg-terracottasoft text-terracotta font-display font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">5</span>
-          <div>
-            <h2 class="font-display font-bold text-base text-charcoal leading-snug">
-              Nome da Loja e WhatsApp
-            </h2>
-            <p class="text-xs text-muted mt-0.5">Opcional — usamos apenas para liberar o teste grátis</p>
-          </div>
-        </div>
-
-        <div class="space-y-3">
-          <div>
-            <label class="block text-xs font-semibold text-muted mb-1">Nome da Loja</label>
-            <input
-              type="text"
-              id="q5_store"
-              oninput="updateProgress()"
-              placeholder="Ex: Bela Moda Boutique"
-              class="w-full px-3.5 py-3 rounded-2xl border border-cardborder bg-[#FCFAF9] text-sm text-charcoal placeholder:text-[#A39A96] focus:outline-none focus:border-terracotta focus:bg-white transition"
-            />
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-muted mb-1">WhatsApp</label>
-            <input
-              type="tel"
-              id="q5_whatsapp"
-              maxlength="15"
-              oninput="applyPhoneMask(this); updateProgress();"
-              placeholder="(00) 00000-0000"
-              class="w-full px-3.5 py-3 rounded-2xl border border-cardborder bg-[#FCFAF9] text-sm text-charcoal placeholder:text-[#A39A96] focus:outline-none focus:border-terracotta focus:bg-white transition"
-            />
-          </div>
-        </div>
-      </section>
-
-      <!-- Botão Enviar -->
-      <div class="pt-1">
-        <button
-          type="submit"
-          id="submitBtn"
-          class="w-full py-4 rounded-2xl bg-terracotta hover:bg-terracottahover active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed text-white font-display font-bold text-base shadow-lg shadow-terracotta/25 transition flex items-center justify-center gap-2"
-        >
-          <span id="submitBtnText">Enviar Resposta</span>
-          <i id="submitBtnIcon" data-lucide="arrow-right" class="w-4 h-4"></i>
-          <i id="submitBtnSpinner" data-lucide="loader-2" class="hidden w-4 h-4 animate-spin-fast"></i>
-        </button>
-        <p class="text-[11px] text-center text-muted mt-3">
-          Suas respostas são confidenciais e usadas apenas para melhorar o aplicativo.
-        </p>
+        <label class="option">
+          <input type="checkbox" name="dores" value="Clientes atrasam ou esquecem de devolver">
+          <span>Clientes atrasam ou esquecem de devolver</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" name="dores" value="Confusão para saber quais peças saíram e o valor">
+          <span>Confusão para saber quais peças saíram e o valor</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" name="dores" value="Vendedoras perdem o controle ou esquecem de cobrar">
+          <span>Vendedoras perdem o controle ou esquecem de cobrar</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" name="dores" value="Vergonha ou trabalho de ficar cobrando no WhatsApp">
+          <span>Vergonha ou trabalho de ficar cobrando no WhatsApp</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" name="dores" value="Fechamento de caixa e conferência de Pix">
+          <span>Fechamento de caixa e conferência de Pix</span>
+        </label>
       </div>
+
+      <!-- Pergunta 3 -->
+      <div class="card">
+        <div class="q-title">
+          3. O que você mais sente falta hoje em um app simples de celular para sua loja?
+          <span class="q-hint">Opcional — pode escrever em poucas palavras</span>
+        </div>
+        <textarea id="falta" name="falta" placeholder="Ex: controle de devolução, aviso automático de prazo, saber o que cada vendedora mandou..."></textarea>
+      </div>
+
+      <!-- Pergunta 4 -->
+      <div class="card">
+        <div class="q-title">4. Se liberarmos 7 dias grátis com a logo da sua loja para resolver isso, você teria interesse em testar?</div>
+        <label class="option">
+          <input type="radio" name="interesse" value="Sim, quero testar grátis!" required>
+          <span>Sim, quero testar grátis!</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="interesse" value="Talvez mais pra frente">
+          <span>Talvez mais pra frente</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="interesse" value="Não tenho interesse">
+          <span>Não tenho interesse</span>
+        </label>
+      </div>
+
+      <!-- Pergunta 5 -->
+      <div class="card">
+        <div class="q-title">
+          5. Dados da loja para liberar o teste grátis
+          <span class="q-hint">Seus dados não são compartilhados com ninguém</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="loja">Nome da Loja (ou seu nome)</label>
+          <input type="text" id="loja" name="loja" placeholder="Ex: Bela Moda Boutique" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="whatsapp">WhatsApp</label>
+          <input type="tel" id="whatsapp" name="whatsapp" placeholder="(44) 99999-9999" maxlength="15" required>
+        </div>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <button type="submit" class="btn" id="submitBtn">Enviar Resposta</button>
     </form>
 
-    <!-- ==================== TELA DE AGRADECIMENTO ==================== -->
-    <section id="thankYouCard" class="hidden bg-white rounded-3xl p-8 text-center border border-cardborder shadow-soft animate-fade-up mt-4">
-      <div class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 mx-auto mb-4 flex items-center justify-center">
-        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
-      </div>
-      <h2 class="font-display font-extrabold text-2xl text-charcoal">Muito obrigado pela sua resposta!</h2>
-      <p class="text-sm text-muted mt-2.5 max-w-sm mx-auto leading-relaxed">
-        Recebemos sua opinião com sucesso. Se você deixou seu WhatsApp para testar grátis, entraremos em contato em breve com o acesso personalizado da sua loja.
+    <div class="card success-box" id="successBox">
+      <div class="success-icon">✓</div>
+      <h2 style="font-size:20px; margin-bottom:8px;">Resposta enviada com sucesso!</h2>
+      <p style="font-size:14px; color:var(--muted); margin-bottom:18px;">
+        Muito obrigado por ajudar! Se você marcou interesse no teste grátis, entraremos em contato no WhatsApp assim que liberarmos o acesso personalizado da sua loja.
       </p>
-      <button
-        type="button"
-        onclick="resetSurveyForm()"
-        class="mt-6 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-cardborder bg-cream hover:bg-[#F3ECE8] text-xs font-semibold text-charcoal transition"
-      >
-        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-        Responder novamente
-      </button>
-    </section>
-  </main>
-
-  <!-- ==================== RODAPÉ COM ACESSO DISCRETO AO PAINEL ==================== -->
-  <footer class="w-full max-w-xl mx-auto px-4 py-6 border-t border-cardborder/70 flex items-center justify-between text-xs text-muted">
-    <span>© 2026 Condicional Pro</span>
-    <button
-      type="button"
-      onclick="openPinModal()"
-      class="inline-flex items-center gap-1 text-[11px] font-medium text-muted/80 hover:text-charcoal px-2.5 py-1.5 rounded-lg hover:bg-white transition"
-    >
-      <i data-lucide="lock" class="w-3 h-3"></i>
-      <span>Painel</span>
-    </button>
-  </footer>
-
-  <!-- ==================== MODAL DE PIN DO PAINEL ADMIN ==================== -->
-  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xs bg-white rounded-3xl p-6 border border-cardborder shadow-2xl animate-fade-up">
-      <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl bg-terracottasoft text-terracotta flex items-center justify-center">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-          </div>
-          <h3 class="font-display font-bold text-base text-charcoal">Acesso ao Painel</h3>
-        </div>
-        <button onclick="closePinModal()" class="p-1.5 rounded-lg text-muted hover:bg-cream">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <p class="text-xs text-muted mb-3">Digite o PIN administrativo para ver as respostas salvas neste dispositivo.</p>
-      <input
-        type="password"
-        id="pinInput"
-        inputmode="numeric"
-        maxlength="8"
-        placeholder="Digite o PIN"
-        onkeydown="if(event.key === 'Enter') verifyPin()"
-        class="w-full px-4 py-3 rounded-2xl border border-cardborder bg-cream text-center font-display font-bold tracking-[0.3em] text-lg text-charcoal focus:outline-none focus:border-terracotta"
-      />
-      <p id="pinError" class="hidden text-xs text-rose-600 font-medium mt-2 text-center">PIN incorreto. Tente novamente.</p>
-
-      <button
-        onclick="verifyPin()"
-        class="w-full mt-4 py-3 rounded-2xl bg-terracotta hover:bg-terracottahover text-white font-display font-bold text-sm transition"
-      >
-        Entrar no Painel
-      </button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="resetSurvey()">Enviar outra resposta</button>
     </div>
+
+    <footer>
+      <button type="button" class="admin-trigger" onclick="openPinModal()">🔒 Painel</button>
+    </footer>
   </div>
 
-  <!-- ==================== PAINEL ADMINISTRATIVO EMBUTIDO ==================== -->
-  <div id="adminPanel" class="hidden fixed inset-0 z-40 bg-cream overflow-y-auto">
-    <div class="max-w-3xl mx-auto px-4 py-6 pb-16">
-
-      <!-- Topo Admin -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Painel do Criador</span>
-          <h2 class="font-display font-extrabold text-xl sm:text-2xl text-charcoal">Respostas da Enquete</h2>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-cardborder hover:border-terracotta text-xs font-semibold text-charcoal shadow-card transition">
-            <i data-lucide="download" class="w-3.5 h-3.5 text-terracotta"></i>
-            Exportar CSV
-          </button>
-          <button onclick="closeAdminPanel()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-charcoal text-white text-xs font-semibold hover:bg-black transition">
-            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-            Voltar à Enquete
-          </button>
-        </div>
-      </div>
-
-      <!-- KPI Cards -->
-      <div class="grid grid-cols-3 gap-3 mb-6">
-        <div class="bg-white rounded-2xl p-4 border border-cardborder shadow-card">
-          <span class="text-[11px] font-semibold text-muted block">Total de Respostas</span>
-          <p id="kpiTotal" class="font-display font-extrabold text-2xl text-charcoal mt-1">0</p>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border border-[#E8CEC6] shadow-card">
-          <span class="text-[11px] font-semibold text-terracotta block">🔥 Leads Quentes</span>
-          <p id="kpiHot" class="font-display font-extrabold text-2xl text-terracotta mt-1">0</p>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border border-cardborder shadow-card">
-          <span class="text-[11px] font-semibold text-muted block">Descartados</span>
-          <p id="kpiDiscarded" class="font-display font-extrabold text-2xl text-muted mt-1">0</p>
-        </div>
-      </div>
-
-      <!-- Gráfico Horizontal: Dores mais votadas -->
-      <section class="bg-white rounded-3xl p-5 border border-cardborder shadow-soft mb-6">
-        <div class="flex items-center justify-between gap-2 mb-4">
-          <div>
-            <h3 class="font-display font-bold text-base text-charcoal">Dores mais votadas pelas lojas</h3>
-            <p class="text-xs text-muted">Use este ranking para priorizar o que desenvolver no app</p>
-          </div>
-          <i data-lucide="bar-chart-2" class="w-5 h-5 text-terracotta flex-shrink-0"></i>
-        </div>
-        <div id="painsChartContainer" class="space-y-3"></div>
-      </section>
-
-      <!-- Filtros -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div id="filterTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1">
-          <button onclick="setAdminFilter('todos')" data-filter="todos" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap">Todos</button>
-          <button onclick="setAdminFilter('quente')" data-filter="quente" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap">🔥 Quentes</button>
-          <button onclick="setAdminFilter('morno')" data-filter="morno" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap">Mornos</button>
-          <button onclick="setAdminFilter('descartado')" data-filter="descartado" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap">Descartados</button>
-        </div>
-      </div>
-
-      <!-- Lista de Leads -->
-      <div id="adminLeadsList" class="space-y-3.5"></div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL DE CONFIRMAÇÃO CUSTOMIZADO ==================== -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-[60] bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xs bg-white rounded-3xl p-5 border border-cardborder shadow-2xl animate-fade-up">
-      <h4 id="confirmModalTitle" class="font-display font-bold text-base text-charcoal mb-1.5">Confirmar</h4>
-      <p id="confirmModalDesc" class="text-xs text-muted leading-relaxed mb-5"></p>
-      <div class="grid grid-cols-2 gap-2.5">
-        <button onclick="closeConfirmModal()" class="py-2.5 rounded-xl border border-cardborder text-xs font-semibold text-charcoal hover:bg-cream">Cancelar</button>
-        <button id="confirmModalOk" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Confirmar</button>
+  <!-- MODAL DE SENHA -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-box">
+      <h3 style="font-size:17px; margin-bottom:6px;">Acesso Administrativo</h3>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Digite a senha do painel</p>
+      <input type="password" id="pinInput" inputmode="numeric" placeholder="Digite a senha" style="text-align:center; font-size:18px; letter-spacing:4px; margin-bottom:10px;">
+      <div id="pinError" style="color:var(--danger); font-size:12px; margin-bottom:10px; display:none;">Senha incorreta.</div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="closePinModal()">Cancelar</button>
+        <button type="button" class="btn btn-sm" style="flex:1;" onclick="checkPin()">Entrar</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] bg-charcoal text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
-    <i data-lucide="info" class="w-4 h-4 text-terracotta"></i>
-    <span id="toastMessage">Mensagem</span>
+  <!-- PAINEL ADMINISTRATIVO -->
+  <div class="admin-panel" id="adminView">
+    <div class="admin-topbar">
+      <div>
+        <h2 style="font-size:20px;">Painel de Leads — Condicional Pro</h2>
+        <p style="font-size:13px; color:var(--muted);" id="syncStatus">Conectado à Planilha do Google</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="loadRemoteLeads()">↻ Atualizar</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportCSV()">⬇ CSV</button>
+        <button type="button" class="btn btn-sm" onclick="closeAdmin()">Voltar</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="stTotal">0</div>
+        <div class="stat-lbl">Total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--success);" id="stHot">0</div>
+        <div class="stat-lbl">Quentes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--warn);" id="stWarm">0</div>
+        <div class="stat-lbl">Mornos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--danger);" id="stCold">0</div>
+        <div class="stat-lbl">Descartados</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q-title" style="margin-bottom:14px;">Dores mais votadas</div>
+      <div id="painsChart">
+        <div class="loading-text">Carregando dados...</div>
+      </div>
+    </div>
+
+    <div class="filter-tabs">
+      <button type="button" class="tab-btn active" data-filter="all" onclick="setFilter('all', this)">Todos</button>
+      <button type="button" class="tab-btn" data-filter="hot" onclick="setFilter('hot', this)">🔥 Quentes</button>
+      <button type="button" class="tab-btn" data-filter="warm" onclick="setFilter('warm', this)">🟡 Mornos</button>
+      <button type="button" class="tab-btn" data-filter="cold" onclick="setFilter('cold', this)">❌ Descartados</button>
+    </div>
+
+    <div id="leadsList">
+      <div class="loading-text">Buscando respostas da planilha...</div>
+    </div>
   </div>
 
   <script>
-    // =========================================================================
-    // CONFIGURAÇÃO DE INTEGRAÇÃO (GOOGLE APPS SCRIPT)
-    // =========================================================================
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxKiF6QE9C9kBhMiQlgiOpKuBIqa9TyYnoypXhE2lgN7vX033bg3emokWpZC1M8T5_n/exec";
+    const ADMIN_PIN = "663150";
 
-    // PIN padrão do Painel Administrativo embutido
-    const ADMIN_PIN = "1234";
-    const STORAGE_KEY = "condicional_pro_enquete_v2";
+    let leads = [];
+    let currentFilter = "all";
 
-    const ALL_PAINS = [
-      "Clientes atrasam ou esquecem de devolver",
-      "Confusão para saber quais peças saíram e o valor de cada uma",
-      "Vendedoras perdem o controle ou esquecem de cobrar",
-      "Vergonha/trabalho de ficar cobrando no WhatsApp",
-      "Fechamento de caixa e conferência de Pix"
-    ];
-
-    let leads = loadLeads();
-    let currentFilter = "todos";
-    let pendingConfirmAction = null;
-
-    // =========================================================================
-    // PERSISTÊNCIA LOCAL & UTILITÁRIOS
-    // =========================================================================
-    function loadLeads() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (err) {
-        console.error("Erro ao ler localStorage:", err);
-      }
-      return [];
-    }
-
-    function saveLeads(data = leads) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch (err) {
-        console.error("Erro ao salvar localStorage:", err);
-      }
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      document.getElementById("toastMessage").textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window._toastTimeout);
-      window._toastTimeout = setTimeout(() => el.classList.add("hidden"), 2800);
-    }
-
-    function openConfirmModal(title, desc, onConfirm) {
-      document.getElementById("confirmModalTitle").textContent = title;
-      document.getElementById("confirmModalDesc").textContent = desc;
-      pendingConfirmAction = onConfirm;
-      document.getElementById("confirmModal").classList.remove("hidden");
-    }
-
-    function closeConfirmModal() {
-      document.getElementById("confirmModal").classList.add("hidden");
-      pendingConfirmAction = null;
-    }
-
-    document.getElementById("confirmModalOk").addEventListener("click", () => {
-      if (typeof pendingConfirmAction === "function") pendingConfirmAction();
-      closeConfirmModal();
+    document.querySelectorAll('.option input').forEach(input => {
+      input.addEventListener('change', () => {
+        if (input.type === 'radio') {
+          document.querySelectorAll(`input[name="${input.name}"]`).forEach(r => {
+            r.closest('.option').classList.toggle('selected', r.checked);
+          });
+        } else {
+          input.closest('.option').classList.toggle('selected', input.checked);
+        }
+        updateProgress();
+      });
     });
 
-    // Máscara automática de WhatsApp brasileiro: (XX) XXXXX-XXXX
-    function applyPhoneMask(input) {
-      let v = input.value.replace(/\D/g, "").slice(0, 11);
+    ['loja', 'whatsapp', 'falta'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateProgress);
+    });
+
+    document.getElementById('whatsapp').addEventListener('input', function(e) {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 11);
       if (v.length > 6) {
-        v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+        v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
       } else if (v.length > 2) {
-        v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+        v = `(${v.slice(0,2)}) ${v.slice(2)}`;
       } else if (v.length > 0) {
         v = `(${v}`;
       }
-      input.value = v;
-    }
-
-    // =========================================================================
-    // BARRA DE PROGRESSO DINÂMICA
-    // =========================================================================
-    function updateProgress() {
-      let score = 0;
-      if (document.querySelector('input[name="q1_freq"]:checked')) score += 25;
-      if (document.querySelectorAll('input[name="q2_pains"]:checked').length > 0) score += 25;
-      if (document.querySelector('input[name="q4_interest"]:checked')) score += 25;
-
-      const hasSuggestion = document.getElementById("q3_suggestion").value.trim().length > 0;
-      const hasContact =
-        document.getElementById("q5_store").value.trim().length > 0 ||
-        document.getElementById("q5_whatsapp").value.trim().length > 0;
-
-      if (hasSuggestion) score += 10;
-      if (hasContact) score += 15;
-
-      const pct = Math.min(100, score);
-      document.getElementById("progressFill").style.width = `${pct}%`;
-      document.getElementById("progressText").textContent = `${pct}%`;
-    }
-
-    // =========================================================================
-    // ENVIO DA ENQUETE (GOOGLE SHEETS + LOCALSTORAGE)
-    // =========================================================================
-    function classifyLead(fazCondicional, interesse) {
-      if (fazCondicional === "Não trabalhamos" || interesse === "Não tenho interesse") return "descartado";
-      if (interesse === "Sim, quero testar grátis!") return "quente";
-      return "morno";
-    }
-
-    function setSubmittingState(isSubmitting) {
-      const btn = document.getElementById("submitBtn");
-      const text = document.getElementById("submitBtnText");
-      const icon = document.getElementById("submitBtnIcon");
-      const spinner = document.getElementById("submitBtnSpinner");
-
-      btn.disabled = isSubmitting;
-      text.textContent = isSubmitting ? "Enviando..." : "Enviar Resposta";
-      icon.classList.toggle("hidden", isSubmitting);
-      spinner.classList.toggle("hidden", !isSubmitting);
-    }
-
-    document.getElementById("surveyForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      const freqEl = document.querySelector('input[name="q1_freq"]:checked');
-      const interestEl = document.querySelector('input[name="q4_interest"]:checked');
-
-      if (!freqEl) {
-        showToast("Por favor, responda a pergunta 1.");
-        return;
-      }
-      if (!interestEl) {
-        showToast("Por favor, responda a pergunta 4.");
-        return;
-      }
-
-      setSubmittingState(true);
-
-      const dores = Array.from(document.querySelectorAll('input[name="q2_pains"]:checked')).map(el => el.value);
-      const falta = document.getElementById("q3_suggestion").value.trim();
-      const loja = document.getElementById("q5_store").value.trim();
-      const whatsapp = document.getElementById("q5_whatsapp").value.trim();
-      const fazCondicional = freqEl.value;
-      const interesse = interestEl.value;
-
-      // Payload com as chaves exatas esperadas pelo Google Apps Script
-      const payload = {
-        loja: loja || "Não informada",
-        whatsapp: whatsapp,
-        fazCondicional: fazCondicional,
-        dores: dores,
-        falta: falta,
-        interesse: interesse
-      };
-
-      // Salva localmente no navegador para o Painel embutido
-      const localRecord = {
-        id: "lead-" + Date.now(),
-        createdAt: new Date().toLocaleString("pt-BR"),
-        status: classifyLead(fazCondicional, interesse),
-        ...payload
-      };
-      leads.unshift(localRecord);
-      saveLeads();
-
-      // Envia para a Planilha do Google via Apps Script
-      try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-      } catch (err) {
-        console.warn("Aviso no envio para o Google Sheets:", err);
-      }
-
-      setSubmittingState(false);
-
-      // Exibe tela de agradecimento
-      document.getElementById("progressFill").style.width = "100%";
-      document.getElementById("progressText").textContent = "100%";
-      document.getElementById("surveyForm").classList.add("hidden");
-      document.getElementById("thankYouCard").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      lucide.createIcons();
+      e.target.value = v;
     });
 
-    function resetSurveyForm() {
-      document.getElementById("surveyForm").reset();
-      document.getElementById("thankYouCard").classList.add("hidden");
-      document.getElementById("surveyForm").classList.remove("hidden");
-      updateProgress();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function updateProgress() {
+      let done = 0;
+      if (document.querySelector('input[name="fazCondicional"]:checked')) done++;
+      if (document.querySelectorAll('input[name="dores"]:checked').length > 0) done++;
+      if (document.querySelector('input[name="interesse"]:checked')) done++;
+      if (document.getElementById('loja').value.trim().length >= 2) done++;
+      if (document.getElementById('whatsapp').value.replace(/\D/g, '').length >= 10) done++;
+      const pct = Math.round((done / 5) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = pct + '% respondido';
     }
 
-    // =========================================================================
-    // PAINEL ADMINISTRATIVO EMBUTIDO
-    // =========================================================================
+    document.getElementById('surveyForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const err = document.getElementById('errorMsg');
+      err.style.display = 'none';
+
+      const fazCondicional = document.querySelector('input[name="fazCondicional"]:checked')?.value || "";
+      const dores = Array.from(document.querySelectorAll('input[name="dores"]:checked')).map(el => el.value);
+      const falta = document.getElementById('falta').value.trim();
+      const interesse = document.querySelector('input[name="interesse"]:checked')?.value || "";
+      const loja = document.getElementById('loja').value.trim();
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+
+      if (!fazCondicional) return showError("Responda a pergunta 1 antes de enviar.");
+      if (!interesse) return showError("Responda a pergunta 4 antes de enviar.");
+      if (!loja) return showError("Informe o nome da loja ou seu nome.");
+      if (whatsapp.replace(/\D/g, '').length < 10) return showError("Informe um número de WhatsApp válido com DDD.");
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = "Enviando...";
+
+      const payload = {
+        data: new Date().toLocaleString("pt-BR"),
+        loja,
+        whatsapp,
+        fazCondicional,
+        dores,
+        falta,
+        interesse
+      };
+
+      const local = JSON.parse(localStorage.getItem('condicional_leads_backup') || '[]');
+      local.unshift(payload);
+      localStorage.setItem('condicional_leads_backup', JSON.stringify(local));
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (ex) {
+        console.error(ex);
+      }
+
+      document.getElementById('surveyForm').style.display = 'none';
+      document.getElementById('successBox').style.display = 'block';
+      document.getElementById('progressBar').style.width = '100%';
+      document.getElementById('progressLabel').textContent = '100% concluído';
+      btn.disabled = false;
+      btn.textContent = "Enviar Resposta";
+    });
+
+    function showError(msg) {
+      const err = document.getElementById('errorMsg');
+      err.textContent = msg;
+      err.style.display = 'block';
+      err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetSurvey() {
+      document.getElementById('surveyForm').reset();
+      document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+      document.getElementById('successBox').style.display = 'none';
+      document.getElementById('surveyForm').style.display = 'block';
+      updateProgress();
+    }
+
     function openPinModal() {
-      document.getElementById("pinInput").value = "";
-      document.getElementById("pinError").classList.add("hidden");
-      document.getElementById("pinModal").classList.remove("hidden");
-      setTimeout(() => document.getElementById("pinInput").focus(), 80);
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').style.display = 'none';
+      document.getElementById('pinModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('pinInput').focus(), 100);
     }
 
     function closePinModal() {
-      document.getElementById("pinModal").classList.add("hidden");
+      document.getElementById('pinModal').style.display = 'none';
     }
 
-    function verifyPin() {
-      const val = document.getElementById("pinInput").value.trim();
+    document.getElementById('pinInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') checkPin();
+    });
+
+    function checkPin() {
+      const val = document.getElementById('pinInput').value.trim();
       if (val === ADMIN_PIN) {
         closePinModal();
-        openAdminPanel();
+        document.getElementById('surveyView').style.display = 'none';
+        document.getElementById('adminView').style.display = 'block';
+        loadRemoteLeads();
       } else {
-        document.getElementById("pinError").classList.remove("hidden");
+        document.getElementById('pinError').style.display = 'block';
       }
     }
 
-    function openAdminPanel() {
-      document.getElementById("adminPanel").classList.remove("hidden");
-      renderAdminDashboard();
-      lucide.createIcons();
+    function closeAdmin() {
+      document.getElementById('adminView').style.display = 'none';
+      document.getElementById('surveyView').style.display = 'block';
     }
 
-    function closeAdminPanel() {
-      document.getElementById("adminPanel").classList.add("hidden");
+    function classifyLead(item) {
+      const intStr = (item.interesse || "").toLowerCase();
+      const fazStr = (item.fazCondicional || "").toLowerCase();
+      if (intStr.includes("não") || fazStr.includes("não")) return "cold";
+      if (intStr.includes("sim")) return "hot";
+      return "warm";
     }
 
-    function setAdminFilter(filter) {
+    async function loadRemoteLeads() {
+      const statusEl = document.getElementById('syncStatus');
+      const listEl = document.getElementById('leadsList');
+      statusEl.textContent = "Sincronizando com a Planilha do Google...";
+      listEl.innerHTML = '<div class="loading-text">Carregando respostas da planilha...</div>';
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL + "?t=" + Date.now());
+        if (!res.ok) throw new Error("Erro HTTP");
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          leads = data.reverse();
+          statusEl.textContent = `Sincronizado agora (${leads.length} resposta${leads.length === 1 ? '' : 's'} na planilha)`;
+        } else {
+          throw new Error("Formato inválido");
+        }
+      } catch (err) {
+        const backup = JSON.parse(localStorage.getItem('condicional_leads_backup') || '[]');
+        leads = backup;
+        statusEl.textContent = "Exibindo backup local (atualize a implantação do Apps Script para sincronizar online)";
+      }
+
+      renderAdmin();
+    }
+
+    function setFilter(filter, btn) {
       currentFilter = filter;
-      renderAdminDashboard();
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderLeadsList();
     }
 
-    function renderAdminDashboard() {
-      const total = leads.length;
-      const hot = leads.filter(l => l.status === "quente").length;
-      const discarded = leads.filter(l => l.status === "descartado").length;
+    function renderAdmin() {
+      let hot = 0, warm = 0, cold = 0;
+      const painCounts = {};
 
-      document.getElementById("kpiTotal").textContent = total;
-      document.getElementById("kpiHot").textContent = hot;
-      document.getElementById("kpiDiscarded").textContent = discarded;
+      leads.forEach(item => {
+        const c = classifyLead(item);
+        if (c === 'hot') hot++;
+        else if (c === 'warm') warm++;
+        else cold++;
 
-      // Gráfico de dores
-      const counts = ALL_PAINS.map(pain => {
-        const count = leads.filter(l => Array.isArray(l.dores) && l.dores.includes(pain)).length;
-        return { pain, count };
-      }).sort((a, b) => b.count - a.count);
+        const doresArr = Array.isArray(item.dores)
+          ? item.dores
+          : String(item.dores || "").split(",").map(s => s.trim()).filter(Boolean);
 
-      const maxCount = Math.max(1, ...counts.map(c => c.count));
-      document.getElementById("painsChartContainer").innerHTML = counts.map(c => {
-        const pct = Math.round((c.count / maxCount) * 100);
-        return `
-          <div>
-            <div class="flex items-center justify-between gap-2 text-xs mb-1">
-              <span class="font-medium text-charcoal leading-snug">${c.pain}</span>
-              <span class="font-display font-bold text-terracotta flex-shrink-0">${c.count} ${c.count === 1 ? 'voto' : 'votos'}</span>
-            </div>
-            <div class="w-full h-2.5 bg-[#F2EAE5] rounded-full overflow-hidden">
-              <div class="h-full bg-terracotta rounded-full transition-all duration-500" style="width: ${c.count === 0 ? 0 : Math.max(6, pct)}%"></div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      // Abas de filtro
-      document.querySelectorAll(".filter-btn").forEach(btn => {
-        const active = btn.dataset.filter === currentFilter;
-        btn.className = `filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap ${
-          active
-            ? "bg-terracotta text-white shadow-sm"
-            : "bg-white text-muted border border-cardborder hover:text-charcoal"
-        }`;
+        doresArr.forEach(d => {
+          painCounts[d] = (painCounts[d] || 0) + 1;
+        });
       });
 
-      // Lista de leads
-      const filtered = currentFilter === "todos" ? leads : leads.filter(l => l.status === currentFilter);
-      const listEl = document.getElementById("adminLeadsList");
+      document.getElementById('stTotal').textContent = leads.length;
+      document.getElementById('stHot').textContent = hot;
+      document.getElementById('stWarm').textContent = warm;
+      document.getElementById('stCold').textContent = cold;
+
+      const chartEl = document.getElementById('painsChart');
+      const entries = Object.entries(painCounts).sort((a, b) => b[1] - a[1]);
+      if (entries.length === 0) {
+        chartEl.innerHTML = '<div style="font-size:13px; color:var(--muted);">Nenhuma dor registrada ainda.</div>';
+      } else {
+        const maxVal = entries[0][1] || 1;
+        chartEl.innerHTML = entries.map(([label, count]) => {
+          const pct = Math.round((count / maxVal) * 100);
+          return `
+            <div class="bar-row">
+              <div class="bar-head">
+                <span>${escapeHtml(label)}</span>
+                <strong>${count}</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderLeadsList();
+    }
+
+    function renderLeadsList() {
+      const listEl = document.getElementById('leadsList');
+      const filtered = leads.filter(item => currentFilter === 'all' || classifyLead(item) === currentFilter);
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `
-          <div class="bg-white rounded-3xl p-8 text-center border border-cardborder text-xs text-muted">
-            Nenhuma resposta encontrada neste filtro ainda.
-          </div>
-        `;
+        listEl.innerHTML = '<div class="card loading-text">Nenhuma resposta encontrada neste filtro.</div>';
         return;
       }
 
-      listEl.innerHTML = filtered.map(lead => {
-        const badge =
-          lead.status === "quente"
-            ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-terracottasoft text-terracotta border border-[#EBCBC2]">🔥 Quente</span>`
-            : lead.status === "descartado"
-            ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">Descartado</span>`
-            : `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Morno</span>`;
+      listEl.innerHTML = filtered.map(item => {
+        const cls = classifyLead(item);
+        const pillHtml = cls === 'hot'
+          ? '<span class="pill pill-hot">🔥 Quente</span>'
+          : cls === 'warm'
+          ? '<span class="pill pill-warm">🟡 Morno</span>'
+          : '<span class="pill pill-cold">❌ Descartado</span>';
 
-        const painsHtml = (lead.dores && lead.dores.length > 0)
-          ? lead.dores.map(p => `<span class="inline-block text-[11px] bg-cream border border-cardborder text-charcoal px-2.5 py-1 rounded-lg">${p}</span>`).join(" ")
-          : `<span class="text-xs text-muted italic">Nenhuma dor marcada</span>`;
-
-        const topPain = (lead.dores && lead.dores[0]) ? lead.dores[0].toLowerCase() : "o controle do condicional";
-        const phoneDigits = String(lead.whatsapp || "").replace(/\D/g, "");
-        const fullPhone = phoneDigits.startsWith("55") ? phoneDigits : (phoneDigits ? "55" + phoneDigits : "");
-        const waText = `Oi, tudo bem? Vi que você respondeu nossa enquete sobre a *${lead.loja}* e mencionou *${topPain}*. Posso liberar seus 7 dias grátis do Condicional Pro já com a logo da sua loja?`;
-        const waUrl = fullPhone ? `https://wa.me/${fullPhone}?text=${encodeURIComponent(waText)}` : "";
+        const doresStr = Array.isArray(item.dores) ? item.dores.join(", ") : (item.dores || "—");
+        const cleanPhone = String(item.whatsapp || "").replace(/\D/g, "");
+        const waPhone = cleanPhone.startsWith("55") ? cleanPhone : "55" + cleanPhone;
+        const msg = encodeURIComponent(
+          `Oi! Tudo bem? Vi que a ${item.loja || "sua loja"} respondeu nossa pesquisa sobre condicional. Muito obrigado! Podemos liberar seus 7 dias grátis com a logo da loja?`
+        );
 
         return `
-          <article class="bg-white rounded-3xl p-5 border border-cardborder shadow-card space-y-3">
-            <div class="flex items-start justify-between gap-2">
+          <div class="lead-card">
+            <div class="lead-head">
               <div>
-                <h4 class="font-display font-bold text-base text-charcoal">${lead.loja}</h4>
-                <p class="text-xs text-muted mt-0.5">
-                  ${lead.whatsapp || "Sem WhatsApp"} • <span class="opacity-75">${lead.createdAt}</span>
-                </p>
+                <div class="lead-name">${escapeHtml(item.loja || "Sem nome")}</div>
+                <div class="lead-date">${escapeHtml(item.data || "")} • ${escapeHtml(item.whatsapp || "")}</div>
               </div>
-              ${badge}
+              ${pillHtml}
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-cream/70 p-3 rounded-2xl border border-cardborder/70">
-              <div><span class="text-muted">Condicional:</span> <strong class="text-charcoal">${lead.fazCondicional}</strong></div>
-              <div><span class="text-muted">Interesse:</span> <strong class="text-charcoal">${lead.interesse}</strong></div>
-            </div>
-
-            <div>
-              <p class="text-[11px] font-semibold text-muted mb-1.5">Dores marcadas:</p>
-              <div class="flex flex-wrap gap-1.5">${painsHtml}</div>
-            </div>
-
-            ${lead.falta ? `
-              <div class="p-3 rounded-2xl bg-[#FCF9F7] border border-cardborder text-xs text-charcoal">
-                <span class="font-semibold text-terracotta block mb-0.5">O que sente falta:</span>
-                "${lead.falta}"
-              </div>
-            ` : ""}
-
-            <div class="pt-2 border-t border-cardborder/70 flex flex-wrap items-center justify-between gap-2">
-              ${waUrl ? `
-                <a href="${waUrl}" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
-                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <div class="lead-meta"><strong>Condicional:</strong> ${escapeHtml(item.fazCondicional || "—")}</div>
+            <div class="lead-meta"><strong>Dores:</strong> ${escapeHtml(doresStr)}</div>
+            ${item.falta ? `<div class="lead-meta"><strong>O que sente falta:</strong> ${escapeHtml(item.falta)}</div>` : ''}
+            <div class="lead-meta"><strong>Interesse:</strong> ${escapeHtml(item.interesse || "—")}</div>
+            ${cleanPhone.length >= 10 ? `
+              <div class="lead-actions">
+                <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waPhone}?text=${msg}">
                   Chamar no WhatsApp
                 </a>
-              ` : `<span class="text-[11px] text-muted italic">WhatsApp não informado</span>`}
-
-              <div class="flex items-center gap-2">
-                ${lead.status !== "descartado" ? `
-                  <button onclick="discardLead('${lead.id}')" class="px-3 py-2 rounded-xl border border-cardborder text-xs font-semibold text-muted hover:text-charcoal hover:bg-cream transition">
-                    Descartar
-                  </button>
-                ` : ""}
-                <button onclick="confirmDeleteLead('${lead.id}')" class="px-3 py-2 rounded-xl border border-rose-200 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
-                  Excluir
-                </button>
               </div>
-            </div>
-          </article>
+            ` : ''}
+          </div>
         `;
-      }).join("");
-
-      lucide.createIcons();
-    }
-
-    function discardLead(id) {
-      const lead = leads.find(l => l.id === id);
-      if (!lead) return;
-      lead.status = "descartado";
-      saveLeads();
-      renderAdminDashboard();
-      showToast("Lead movido para Descartados.");
-    }
-
-    function confirmDeleteLead(id) {
-      openConfirmModal("Excluir resposta", "Deseja apagar esta resposta permanentemente do painel local?", () => {
-        leads = leads.filter(l => l.id !== id);
-        saveLeads();
-        renderAdminDashboard();
-        showToast("Resposta excluída.");
-      });
+      }).join('');
     }
 
     function exportCSV() {
-      if (leads.length === 0) {
-        showToast("Não há respostas para exportar.");
-        return;
-      }
-      const headers = ["Data", "Status", "Loja", "WhatsApp", "Faz Condicional", "Dores", "O que sente falta", "Interesse"];
-      const escapeCSV = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
-
+      if (!leads.length) return alert("Não há respostas para exportar.");
+      const headers = ["Data", "Loja", "WhatsApp", "Faz Condicional", "Dores", "O que sente falta", "Interesse"];
       const rows = leads.map(l => [
-        l.createdAt,
-        l.status,
-        l.loja,
-        l.whatsapp,
-        l.fazCondicional,
-        (l.dores || []).join(" | "),
-        l.falta,
-        l.interesse
-      ].map(escapeCSV).join(","));
+        l.data || "",
+        l.loja || "",
+        l.whatsapp || "",
+        l.fazCondicional || "",
+        Array.isArray(l.dores) ? l.dores.join("; ") : (l.dores || ""),
+        l.falta || "",
+        l.interesse || ""
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
 
-      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `enquete-condicional-pro-${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a);
+      a.download = "leads-condicional-pro.csv";
       a.click();
-      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast("Planilha CSV exportada!");
     }
 
-    window.onload = () => {
-      updateProgress();
-      lucide.createIcons();
-    };
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
   </script>
 </body>
 </html>
